@@ -1,0 +1,19 @@
+{
+  "name": "polymarket-news-daily",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Daily Polymarket news alerts to Discord via Vercel Cron",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "dev": "npx vercel dev",
+    "deploy": "npx vercel deploy --prod",
+    "test:local": "node --experimental-strip-types -e \"import { readFileSync, existsSync } from 'node:fs'; import { resolve } from 'node:path'; const p=resolve('.env.local'); if(existsSync(p)) for(const l of readFileSync(p,'utf8').split('\\n')){const m=l.match(/^([A-Z_]+)=(.*)$/); if(m&&!process.env[m[1]]) process.env[m[1]]=m[2];} const { buildNewsDigest } = await import('./lib/news.ts'); const { sendNewsAlerts } = await import('./lib/discord.ts'); const d=await buildNewsDigest({maxArticles:8,maxAgeHours:24}); console.log('Found',d.articles.length,'articles'); const r=await sendNewsAlerts(process.env.DISCORD_WEBHOOK_URL,d); console.log(r);\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@vercel/node": "^5.0.0",
+    "typescript": "^5.7.2",
+    "vercel": "^54.18.0"
+  }
+}

@@ -1,0 +1,23 @@
+---
+description: Reference Polywhaler for pm_platform web UI layout and features
+globs: pm_platform/web/**/*
+alwaysApply: false
+---
+
+# Polywhaler UI Reference
+
+When building or changing the Polymarket Whale Tracker web UI (`pm_platform/web/`, especially `index.html`), use [Polywhaler](https://www.polywhaler.com/) as a layout and feature reference.
+
+## Reference site
+
+- **URL**: https://www.polywhaler.com/
+- **Title**: Polywhaler - Polymarket Insider & Whale Tracker
+
+## Align with Polywhaler where relevant
+
+- **Navigation**: Dashboard, Watchlist, Leaderboard, Events, Deep Trade / Deep Trade PRO, Price, History (map to our tabs: Dashboard, Data, Markets, Whale Tracker, Bots, Backtest as needed).
+- **Dashboard sections**: Latest News & Updates → Pro/Upgrade CTA → Total Volume row (Total Volume, Buy Orders, Sell Orders, Avg Trade Size) → Market Sentiment / whale activity → Advanced Impact Analysis (High/Medium/Low **Impact Trades**) → Watchlist → Recent Whale Trades.
+- **Pro/Upgrade**: Banner promoting “Pro” with copy like “unlocks the full potential of whale intelligence” and “Access Deep Trade analysis, insider detection, price predictions, and historical data” plus an Upgrade button.
+- **Labels**: Prefer “High/Medium/Low Impact **Trades**” for impact tiles; keep KPIs and filters consistent with Polywhaler where it improves clarity.
+
+Do not copy Polywhaler’s branding or exact copy; adapt structure and feature ideas for “Polymarket Whale Tracker” and our existing API/data.
